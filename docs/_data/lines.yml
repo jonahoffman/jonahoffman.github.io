@@ -1,0 +1,59 @@
+# The home page is drawn as a transit map from this file.
+#
+# trunk: stations every line passes through, top to bottom.
+#   new_tab: true        -> the link opens in a new tab
+#   contact_icons: true  -> hovering shows your email, LinkedIn and GitHub icons
+# lines: one row each, top to bottom. Stops run left to right, away from the trunk.
+#   source: experience  -> one stop per job in experience.yml, then Johns Hopkins
+#   source: posts       -> one stop per project post
+#   stops:              -> stops you list yourself (name, url, optional sub, desc, new_tab)
+#   A line can use a source AND list extra stops; the extra ones go at the end.
+#   route: where the line goes once it leaves the trunk:
+#          west (straight out to the ocean), southwest (then south),
+#          south (straight down), or bay (back east, then south along the water).
+#          Use each route once.
+#   status: planned     -> drawn dashed, for a line that isn't open yet.
+
+trunk:
+  - name: Now
+    url: /now/
+  - name: Resume
+    url: /resume/
+  - name: Contact
+    url: /#contact
+    contact_icons: true
+
+lines:
+  - id: work
+    name: Work & Education
+    color: "#d9462c"
+    source: experience
+    route: west
+
+  - id: projects
+    name: Projects
+    color: "#2563c9"
+    source: posts
+    route: southwest
+
+  - id: photography
+    name: Photography
+    color: "#e2a312"
+    route: bay
+    stops:
+      - name: Gallery
+        url: /photography/
+        sub: Photos
+      - name: Instagram
+        url: https://www.instagram.com/jobrosfan4/
+        sub: "@jobrosfan4"
+        new_tab: true
+
+  # - id: writing
+  #   name: Writing
+  #   color: "#3f9b5a"
+  #   route: south
+  #   status: planned
+  #   stops:
+  #     - name: Opening soon
+  #       url: /

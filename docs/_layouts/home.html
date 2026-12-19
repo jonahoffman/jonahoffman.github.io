@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{%- comment -%}
+  Design for the home page. The words come from index.md (the intro is its
+  body). The map comes from _data/lines.yml.
+{%- endcomment -%}
+{% include transit-map.html %}
+
+<section class="bio" id="about">
+  <img class="avatar" src="{{ site.author.image | relative_url }}" alt="{{ site.author.name }}" width="72" height="72">
+  <div class="bio-text">{{ content }}</div>
+</section>
+
+<section class="contact" id="contact" aria-label="Contact">
+{% include contact-icons.html %}</section>

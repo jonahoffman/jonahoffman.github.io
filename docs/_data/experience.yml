@@ -1,0 +1,54 @@
+# One source for the home page map, /resume/ and /llms.txt.
+# `stop` is the short name used on the map.
+- org: Hero
+  stop: Hero
+  url: https://gethero.com
+  blurb: seed-stage, AI-native public safety OS
+  location: San Francisco, CA
+  roles:
+    - title: Founding Engineer
+      dates: Jan 2025 – Present
+      points:
+        - One of 5 engineers building the platform from 0 to 1, shipping a Go backend and TypeScript frontend to public safety agencies in under a year.
+        - Delivered the NIBRS module that lets agencies report incident data to the FBI's National Incident-Based Reporting System, sitting in on agency meetings to turn their reporting requirements into specs.
+        - Work directly with agencies through onboarding and beyond. That means migrating legacy records into Hero, debugging customer-reported issues and support escalations, and turning agency feedback into shipped features.
+        - Own complex incident report types and inventory management systems end to end, from data model and APIs to UI.
+        - Designed REST and gRPC APIs and an AI vision pipeline on Amazon Bedrock for threat detection and video search, taking it from prototype to production.
+
+- org: Forward Health
+  stop: Forward
+  location: San Francisco, CA
+  roles:
+    - title: Deployment and Infrastructure Operations Associate
+      dates: Mar 2024 – Nov 2024
+      points:
+        - Launched 2 CarePod AI health kiosks (King of Prussia and Westchester), coordinating general contractors, architects, and internal engineering to pass building inspections.
+        - Ran contractor selection for the Willis Tower deployment. Sourced 100+ Chicago general contractors, shortlisted 3, and negotiated pricing below the project budget.
+        - Found CarePod egress and accessibility code gaps, then scoped and managed the engineering fixes that won jurisdiction approval.
+        - Created the launch playbook for CarePod deployments, speeding up later launches and cutting delays.
+    - title: Marketing Analytics Associate
+      dates: Jul 2023 – Mar 2024
+      points:
+        - Planned and ran multi-channel marketing campaigns on a $100K/month budget, shifting spend between channels based on performance data to lower CAC.
+        - Designed landing pages, web flows, and site content in Figma and Contentful, then A/B tested variants using Looker data to lift conversion.
+
+- org: Johnson & Johnson, Robotics and Digital Solutions
+  stop: J&J Robotics
+  location: Redwood City, CA
+  roles:
+    - title: Robotics Software Engineer
+      dates: May 2021 – May 2023
+      points:
+        - Developed a Python kinematics package that mirrors production C++ code, used for performance analysis and preventive maintenance on the MONARCH surgical platform (gravity-effort modeling, arm workspace, joint temperature and torque monitoring).
+        - Automated these analyses with a Databricks/PySpark pipeline running on 3+ years of MONARCH field telemetry.
+        - Wrote a Python library on CoppeliaSim's B0 Remote API that replays recorded joint configurations and end-effector poses in simulation.
+
+- org: Johns Hopkins Center for Neuroplastic Surgery Research
+  stop: Hopkins Neurosurgery Lab
+  location: Baltimore, MD
+  roles:
+    - title: Design Engineer
+      dates: Aug 2020 – May 2021
+      points:
+        - Designed impact test methods for a novel hollow cranial implant that delivers drugs to glioblastoma patients.
+        - Set up Arduino-based test data capture, designed fixtures in CAD, and aligned test protocols with FDA 510(k) and ASTM standards.

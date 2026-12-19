@@ -1,0 +1,4 @@
+{%- assign meta = site.data.photos[include.file.name] %}
+    <a class="ph-tile" href="{{ include.file.path | relative_url }}" data-caption="{{ meta.caption | escape }}">
+      <img src="{{ '/photography/thumbs/' | append: include.file.name | relative_url }}" alt="{{ meta.alt | default: meta.caption | default: 'Photo by Jonah Offman' | escape }}" loading="lazy" decoding="async">
+    </a>
