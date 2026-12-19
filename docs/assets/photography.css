@@ -1,0 +1,48 @@
+/* The photography page: a plain grid of square photos on black,
+   with none of the main site's header or footer. */
+body.photo-page {
+  margin: 0;
+  background: #000;
+  color: #f2f2f2;
+  color-scheme: dark;
+  font: 15px/1.45 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.ph-top {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between;
+  padding: 1.25rem clamp(.75rem, 2vw, 1.25rem);
+}
+.ph-top a { color: #a8a8a8; text-decoration: none; font-size: .9rem; }
+.ph-top a:hover { color: #fff; }
+
+.ph-grid {
+  max-width: 1400px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  padding: 0 6px 6px;
+}
+/* Full frame: each photo fits inside a 3:2 cell instead of being cropped. */
+.ph-tile { display: block; aspect-ratio: 3 / 2; background: #000; cursor: zoom-in; }
+.ph-tile img { width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity .15s; }
+.ph-tile:hover img { opacity: .85; }
+.ph-tile:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 1000px) { .ph-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .ph-grid { grid-template-columns: repeat(2, 1fr); gap: 3px; padding: 0 3px 3px; } }
+
+.ph-empty { text-align: center; color: #737373; padding: 4rem 1rem; }
+
+.ph-lightbox { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100vh; }
+.ph-lightbox::backdrop { background: rgba(0, 0, 0, .95); }
+.ph-lightbox figure { margin: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 3rem 4.5rem 1.25rem; box-sizing: border-box; }
+.ph-lightbox figure img { max-width: 100%; min-height: 0; flex: 1; object-fit: contain; cursor: pointer; }
+.ph-lightbox figcaption { display: flex; gap: 1rem; color: #c8c8c8; font-size: .9rem; text-align: center; }
+.ph-count { color: #777; font-variant-numeric: tabular-nums; }
+.ph-nav, .ph-close { position: fixed; background: none; border: 0; color: #ddd; cursor: pointer; line-height: 1; }
+.ph-nav { top: 50%; transform: translateY(-50%); font-size: 3.25rem; padding: 1rem .9rem; }
+.ph-nav:hover, .ph-close:hover { color: #fff; }
+.ph-prev { left: .25rem; }
+.ph-next { right: .25rem; }
+.ph-close { top: .5rem; right: 1rem; font-size: 2.25rem; }
+@media (max-width: 640px) {
+  .ph-lightbox figure { padding: 3rem .5rem 1rem; }
+  .ph-nav { display: none; } /* swipe instead */
+}

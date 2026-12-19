@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+{% include head.html %}
+<link rel="stylesheet" href="{{ '/assets/photography.css' | relative_url }}">
+</head>
+<body class="photo-page">
+{%- comment -%}
+  A plain grid of square photos. Every image in photography/photos/ shows up:
+  first in the order listed in _data/photo_order.yml, then the rest newest
+  filename first (add them with scripts/add-photos.sh, which resizes
+  and date-names them and puts a small copy in photography/thumbs/ for the grid). Optional alt text and captions go in
+  _data/photos.yml, keyed by filename; a caption shows under the full photo.
+{%- endcomment -%}
+{%- assign photos = site.static_files | where_exp: "f", "f.path contains '/photography/photos/'" | sort: "name" | reverse -%}
+{%- assign image_exts = ".jpg,.jpeg,.png,.webp,.avif,.gif" | split: "," -%}
+  <header class="ph-top">
+    <a href="{{ '/' | relative_url }}">← {{ site.author.name }}</a>
+    {%- if site.author.instagram %}
+    <a href="{{ site.author.instagram }}" target="_blank" rel="noopener">Instagram ↗</a>
+    {%- endif %}
+  </header>
+  <h1 class="visually-hidden">{{ page.title }}</h1>
+
+  <main class="ph-grid">
+{%- assign order = site.data.photo_order | default: empty -%}
+{%- assign count = 0 -%}
+{%- comment %} Ranked photos first, in _data/photo_order.yml's order... {% endcomment -%}
+{%- for name in order -%}
+  {%- assign f = photos | where: "name", name | first -%}
+  {%- if f %}{% assign count = count | plus: 1 %}{% include photo-tile.html file=f %}{% endif -%}
+{%- endfor -%}
+{%- comment %} ...then any photo not listed there, newest first. {% endcomment -%}
+{%- for f in photos -%}
+  {%- assign ext = f.extname | downcase -%}
+  {%- unless image_exts contains ext %}{% continue %}{% endunless -%}
+  {%- if order contains f.name %}{% continue %}{% endif -%}
+  {%- assign count = count | plus: 1 %}{% include photo-tile.html file=f %}
+{%- endfor %}
+  </main>
+{%- if count == 0 %}
+  <p class="ph-empty">No photos yet.</p>
+{%- endif %}
+
+  <dialog class="ph-lightbox" aria-label="Photo viewer">
+    <figure>
+      <img alt="">
+      <figcaption><span class="ph-cap"></span><span class="ph-count"></span></figcaption>
+    </figure>
+    <button type="button" class="ph-nav ph-prev" aria-label="Previous photo">‹</button>
+    <button type="button" class="ph-nav ph-next" aria-label="Next photo">›</button>
+    <button type="button" class="ph-close" aria-label="Close">×</button>
+  </dialog>
+  <script>
+    // Click a photo to enlarge it, then move through the grid's order with
+    // the arrows, the arrow keys, or a swipe. Esc or a click outside closes.
+    (() => {
+      const tiles = [...document.querySelectorAll('.ph-tile')];
+      const box = document.querySelector('.ph-lightbox');
+      const img = box.querySelector('figure img');
+      const cap = box.querySelector('.ph-cap');
+      const count = box.querySelector('.ph-count');
+      let i = 0;
+
+      function show(n) {
+        i = (n + tiles.length) % tiles.length;
+        const a = tiles[i];
+        img.src = a.getAttribute('href');
+        img.alt = a.querySelector('img').alt;
+        cap.textContent = a.dataset.caption || '';
+        count.textContent = `${i + 1} / ${tiles.length}`;
+        // Warm up the neighbors so the next swipe is instant.
+        [i + 1, i - 1].forEach((k) => { new Image().src = tiles[(k + tiles.length) % tiles.length].getAttribute('href'); });
+      }
+
+      tiles.forEach((a, n) => a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        show(n);
+        box.showModal();
+      }));
+      box.querySelector('.ph-prev').addEventListener('click', (e) => { e.stopPropagation(); show(i - 1); });
+      box.querySelector('.ph-next').addEventListener('click', (e) => { e.stopPropagation(); show(i + 1); });
+      box.querySelector('.ph-close').addEventListener('click', () => box.close());
+      img.addEventListener('click', (e) => { e.stopPropagation(); show(i + 1); });
+      box.addEventListener('click', () => box.close());
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+      });
+      let x0 = null;
+      box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+      });
+    })();
+  </script>
+</body>
+</html>

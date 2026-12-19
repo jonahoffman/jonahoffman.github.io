@@ -2,6 +2,7 @@
 layout: post
 title: Research - Hopkins Extreme Materials Institute
 date: 2020-12-28 11:53:32 -0500
+summary: "Research on granular boron carbide under high-speed shear (pressure-shear plate impact)."
 ---
 At the Hopkins Extreme Materials Institute, I participated in research involving the behavior of granular boron carbide undergoing high-speed shear loads. 
 
@@ -10,4 +11,3 @@ I helped perform pressure shear plate impact (PSPI) that used laser interferomet
 
 
 
-[Back to Projects](/#projects)

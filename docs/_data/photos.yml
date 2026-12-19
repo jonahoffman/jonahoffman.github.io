@@ -1,0 +1,6 @@
+# Optional details for photos in photography/photos/, keyed by filename.
+# Every image in that folder shows up even without an entry here.
+#
+# 2026-12-01-golden-gate.jpg:
+#   alt: The Golden Gate Bridge's towers rising out of fog
+#   caption: Fog over the Golden Gate

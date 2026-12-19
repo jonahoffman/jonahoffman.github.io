@@ -1,0 +1,155 @@
+:root {
+  --bg: #fbfbf9;
+  --fg: #1c1c1a;
+  --muted: #6b6a66;
+  --rule: #e4e2dc;
+  --accent: #1f4fb4;
+  --code-bg: #f1f0ec;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --fg: #e8e6e1;
+    --muted: #9a9892;
+    --rule: #2c2b29;
+    --accent: #8fb0ff;
+    --code-bg: #1e1e1c;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.65 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+}
+.wrap { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3 { line-height: 1.25; font-weight: 650; letter-spacing: -0.01em; }
+h1 { font-size: 1.9rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin: 2.75rem 0 .75rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1rem; margin: 0; }
+img { max-width: 100%; height: auto; border-radius: 6px; }
+iframe { width: 100%; border: 1px solid var(--rule); border-radius: 6px; }
+pre, code { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); border-radius: 4px; }
+code { padding: .1em .3em; }
+pre { padding: 1rem; overflow-x: auto; }
+pre code { padding: 0; background: none; }
+
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+.lede { font-size: 1.125rem; color: var(--muted); margin: .25rem 0 0; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 0 1rem; flex-wrap: wrap; }
+
+.site-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 3rem; }
+.site-name { color: var(--fg); font-weight: 650; text-decoration: none; align-self: center; }
+.site-name .wordmark { display: block; height: 1.6rem; width: auto; }
+.site-name:hover .wordmark { color: var(--accent); }
+.site-header nav a { color: var(--muted); text-decoration: none; margin-left: 1rem; }
+.site-header nav a:first-child { margin-left: 0; }
+.site-header nav a:hover { color: var(--fg); }
+.site-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font-size: .9rem; }
+.site-footer a { color: var(--muted); }
+
+.intro { display: flex; gap: 1.25rem; align-items: center; margin-bottom: 1.5rem; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; flex: none; object-fit: cover; }
+
+.timeline, .projects { list-style: none; padding: 0; margin: 0; }
+.timeline li { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
+.timeline li:last-child { border-bottom: 0; }
+.timeline p { margin: .25rem 0 0; }
+.projects li { margin: .4rem 0; }
+
+.job { margin-bottom: 1.5rem; }
+.job ul { margin: .25rem 0 .75rem; padding-left: 1.1rem; }
+.job li { margin: .2rem 0; }
+.button { display: inline-block; padding: .35rem .8rem; border: 1px solid var(--rule); border-radius: 6px; text-decoration: none; font-size: .9rem; }
+
+.post h1 { margin-top: .5rem; }
+.post .lede { margin-bottom: 1.5rem; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .intro { flex-direction: column; align-items: flex-start; }
+  .site-header nav a { margin-left: .75rem; }
+}
+
+body { overflow-x: clip; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Home: transit map ---------- */
+.transit {
+  --map-w: min(1100px, calc(100vw - 2.5rem));
+  position: relative;
+  width: var(--map-w);
+  margin-left: calc((100% - var(--map-w)) / 2);
+  margin-bottom: 2.5rem;
+}
+.transit-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tm-line { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.tm-line.planned { stroke-dasharray: 2 11; }
+.tm-dot { fill: var(--bg); stroke-width: 3.5; }
+.tm-dot.planned { stroke-dasharray: 3 3; }
+.tm-xfer-outer { stroke: var(--fg); stroke-width: 17; stroke-linecap: round; }
+.tm-xfer-inner { stroke: var(--bg); stroke-width: 10.5; stroke-linecap: round; fill: none; }
+.tm-label { fill: var(--fg); font-size: 13.5px; font-weight: 560; letter-spacing: .005em; }
+.tm-label-trunk { font-size: 17px; font-weight: 700; }
+.tm-stop { cursor: pointer; outline: none; }
+.tm-stop:hover .tm-label, .tm-stop:focus-visible .tm-label { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.tm-stop:hover .tm-dot, .tm-stop:focus-visible .tm-dot { stroke-width: 5; }
+.tm-stop:focus-visible circle.tm-dot { r: 8.5; }
+.tm-bullet circle { stroke: var(--bg); stroke-width: 2; }
+.tm-bullet text { fill: #fff; font-weight: 800; font-size: 15px; }
+.tm-bullet .tm-bullet-name { fill: var(--fg); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.tm-train { fill: var(--fg); stroke-width: 3; }
+
+.transit-card {
+  position: absolute; z-index: 5;
+  width: max-content; max-width: 17rem;
+  padding: .55rem .75rem .6rem;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--c, var(--fg));
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .14);
+  pointer-events: none;
+  font-size: .9rem; line-height: 1.4;
+}
+.transit-card.interactive { pointer-events: auto; }
+.transit-card .card-icons { display: flex; gap: .25rem; margin: .35rem 0 -.15rem -.35rem; }
+.transit-card .card-icons a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: var(--muted); }
+.transit-card .card-icons a:hover, .transit-card .card-icons a:focus-visible { color: var(--fg); background: var(--code-bg); }
+.transit-card .card-icons svg { width: 20px; height: 20px; }
+.transit-card strong, .transit-card span { display: block; }
+.transit-card .sub { color: var(--muted); font-size: .82rem; }
+.transit-card .desc { margin-top: .3rem; }
+
+/* Without the drawn map (phones, no JS): strip maps like the ones above train doors. */
+.transit.has-map .strips { display: none; }
+.strips h2.strip-name { border: 0; margin: 1.75rem 0 .5rem; padding: 0; display: flex; align-items: center; gap: .5rem; font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; }
+.strip-trunk ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.strip-trunk a { display: inline-block; padding: .2rem .75rem; border: 2.5px solid var(--fg); border-radius: 999px; text-decoration: none; color: var(--fg); font-weight: 650; }
+.bullet { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: .9rem; letter-spacing: 0; }
+.strip ol { list-style: none; margin: 0; padding: 0 0 0 30px; position: relative; }
+.strip ol::before { content: ""; position: absolute; left: 9px; top: .9rem; bottom: .9rem; width: 6px; border-radius: 3px; background: var(--c); }
+.strip[data-status="planned"] ol::before { background: repeating-linear-gradient(var(--c) 0 4px, transparent 4px 10px); }
+.strip li { position: relative; padding: .35rem 0; line-height: 1.35; }
+.strip li::before { content: ""; position: absolute; left: -27px; top: .62rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 3.5px solid var(--c); }
+.strip li a { font-weight: 600; }
+.strip li .sub { display: block; color: var(--muted); font-size: .85rem; }
+
+/* ---------- Home: about + contact ---------- */
+.bio { display: flex; gap: 1.1rem; align-items: center; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.bio .avatar { width: 72px; height: 72px; }
+.bio-text p { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+.bio-text p + p { margin-top: .6rem; }
+.contact { display: flex; gap: .4rem; margin: 1.25rem 0 0 calc(72px + 1.1rem); }
+.contact a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; color: var(--muted); }
+.contact a:hover, .contact a:focus-visible { color: var(--fg); background: var(--code-bg); }
+.contact svg { width: 22px; height: 22px; }
+@media (max-width: 520px) { .contact { margin-left: 0; } }

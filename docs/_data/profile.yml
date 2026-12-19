@@ -1,0 +1,25 @@
+education:
+  - school: Johns Hopkins University, Whiting School of Engineering
+    degree: M.S. Engineering Management, Mechanical Engineering concentration
+    dates: 2021 – 2022
+  - school: Johns Hopkins University, Whiting School of Engineering
+    degree: B.S. Mechanical Engineering, minor in French (GPA 3.86)
+    dates: 2017 – 2021
+
+honors: William N. Sharpe Jr. Convocation Award, Pi Tau Sigma Mechanical Engineering Honor Society, Charles C. Diggs Scholarship, Dean's List (all 8 semesters), 2020 CoSIDA Academic All-District Baseball Team, Centennial Conference Academic Honor Roll (2019–21)
+
+skills:
+  - area: Languages
+    items: Go, TypeScript, Python, C++, SQL, MATLAB
+  - area: Backend and cloud
+    items: REST, gRPC, AWS, Git
+  - area: AI
+    items: Amazon Bedrock, LLM APIs, Claude, Cursor
+  - area: Data
+    items: Databricks, PySpark, Pandas, Looker, Google Analytics
+  - area: Robotics
+    items: ROS, Gazebo, MoveIt!, CoppeliaSim
+  - area: Hardware and design
+    items: SolidWorks, Arduino, Figma
+  - area: Spoken
+    items: English, French (professional working proficiency)

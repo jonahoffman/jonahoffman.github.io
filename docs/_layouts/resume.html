@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{%- comment -%}
+  Design for /resume/. The words come from _data/experience.yml and
+  _data/profile.yml; anything written in resume/index.md shows under the heading.
+{%- endcomment -%}
+<div class="row"><h1>Resume</h1><a class="button" href="{{ '/resume/jonah-offman-resume.pdf' | relative_url }}">Download PDF</a></div>
+<p class="muted">{{ site.author.location }} · <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> · <a href="{{ site.author.linkedin }}">LinkedIn</a></p>
+{{ content }}
+
+<h2>Experience</h2>
+{%- for job in site.data.experience %}
+<section class="job" id="{{ job.org | slugify }}">
+  <div class="row"><h3>{% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}{% if job.blurb %} <span class="muted small">({{ job.blurb }})</span>{% endif %}</h3><span class="muted">{{ job.location }}</span></div>
+  {%- for role in job.roles %}
+  <div class="row"><em>{{ role.title }}</em><span class="muted">{{ role.dates }}</span></div>
+  <ul>
+    {%- for p in role.points %}
+    <li>{{ p }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+</section>
+{%- endfor %}
+
+<h2 id="education">Education</h2>
+<ul>
+{%- for e in site.data.profile.education %}
+  <li><strong>{{ e.school }}</strong>: {{ e.degree }} <span class="muted">({{ e.dates }})</span></li>
+{%- endfor %}
+</ul>
+<p><strong>Honors:</strong> {{ site.data.profile.honors }}</p>
+
+<h2>Skills</h2>
+<ul>
+{%- for s in site.data.profile.skills %}
+  <li><strong>{{ s.area }}:</strong> {{ s.items }}</li>
+{%- endfor %}
+</ul>

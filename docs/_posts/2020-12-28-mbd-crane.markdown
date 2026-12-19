@@ -2,6 +2,7 @@
 layout: post
 title: CAD & Mechanics Based Design - Crane
 date: 2020-12-28 11:53:32 -0500
+summary: "An acrylic crane built to lift 5 lb off a ledge as fast as possible."
 ---
 
 For this project, our group of two was given a specific set of materials (mainly acrylic, screws, and rope) and told to build a device that could overhang a ledge and lift a 5 lb weight 2 inches off the ground as quickly as possible. 
@@ -14,4 +15,3 @@ This is a CAD drawing of the crane assembly:
 
 
 
-[Back to Projects](/#projects)

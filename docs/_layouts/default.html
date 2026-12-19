@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-name" href="{{ '/' | relative_url }}"><span class="visually-hidden">{{ site.title }}</span>{% include wordmark.svg %}</a>
+    <nav>
+      <a href="{{ '/now/' | relative_url }}">Now</a>
+      <a href="{{ '/resume/' | relative_url }}">Resume</a>
+      <a href="{{ '/photography/' | relative_url }}">Photography</a>
+    </nav>
+  </header>
+  <main>
+{{ content }}
+  </main>
+  <footer class="site-footer">
+    <span>
+      {%- unless page.layout == "home" %}
+      <a href="mailto:{{ site.author.email }}">Email</a> ·
+      <a href="{{ site.author.linkedin }}">LinkedIn</a> ·
+      <a href="{{ site.author.github }}">GitHub</a>
+      {%- endunless %}
+    </span>
+    <span class="muted"><a href="{{ '/llms.txt' | relative_url }}">llms.txt</a></span>
+  </footer>
+</div>
+</body>
+</html>

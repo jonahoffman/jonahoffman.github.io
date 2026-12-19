@@ -1,0 +1,39 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.author.name }}
+
+> {{ site.description | strip_newlines | strip }}
+
+- Location: {{ site.author.location }}
+- Email: {{ site.author.email }}
+- LinkedIn: {{ site.author.linkedin }}
+- GitHub: {{ site.author.github }}
+- Instagram (photography): {{ site.author.instagram }}
+
+## Pages
+
+- [Home]({{ '/' | absolute_url }}): bio, work history and projects
+- [Now]({{ '/now/' | absolute_url }}): what Jonah is focused on right now
+- [Resume]({{ '/resume/' | absolute_url }}): full resume as HTML ([PDF]({{ '/resume/jonah-offman-resume.pdf' | absolute_url }}))
+- [Photography]({{ '/photography/' | absolute_url }}): photo gallery
+
+## Experience
+{% for job in site.data.experience %}{% for role in job.roles %}
+### {{ role.title }}, {{ job.org }} ({{ role.dates }})
+{% for p in role.points %}- {{ p }}
+{% endfor %}{% endfor %}{% endfor %}
+## Education
+{% for e in site.data.profile.education %}
+- {{ e.degree }}, {{ e.school }} ({{ e.dates }}){% endfor %}
+
+Honors: {{ site.data.profile.honors }}
+
+## Skills
+{% for s in site.data.profile.skills %}
+- {{ s.area }}: {{ s.items }}{% endfor %}
+
+## Projects (Johns Hopkins, 2017–2021)
+{% for post in site.posts %}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.summary }}{% endfor %}
