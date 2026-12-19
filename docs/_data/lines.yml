@@ -30,12 +30,6 @@ lines:
     source: experience
     route: west
 
-  - id: projects
-    name: Projects
-    color: "#2563c9"
-    source: posts
-    route: southwest
-
   - id: photography
     name: Photography
     color: "#e2a312"
@@ -48,6 +42,12 @@ lines:
         url: https://www.instagram.com/jobrosfan4/
         sub: "@jobrosfan4"
         new_tab: true
+
+  - id: projects
+    name: Projects
+    color: "#2563c9"
+    source: posts
+    route: southwest
 
   # - id: writing
   #   name: Writing
