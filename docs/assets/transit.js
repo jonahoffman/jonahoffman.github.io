@@ -176,6 +176,7 @@
     hideCard();
     if (host.clientWidth < MIN_WIDTH) {
       nav.classList.remove('has-map');
+      measureStrips();
       return;
     }
     nav.classList.add('has-map');
@@ -277,11 +278,28 @@
     tr.el.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${ang})`);
   }
 
+  // Phones get strip maps instead of the drawn map. Tell each strip where its
+  // first and last stations sit, so its train runs exactly between them.
+  function measureStrips() {
+    nav.querySelectorAll('.strip ol').forEach((ol) => {
+      const stops = ol.querySelectorAll(':scope > li');
+      if (stops.length < 2) { ol.classList.remove('has-train'); return; }
+      const dot = (li) => li.offsetTop + parseFloat(getComputedStyle(li, '::before').top) + 9.5;
+      const y0 = dot(stops[0]);
+      const span = dot(stops[stops.length - 1]) - y0;
+      ol.style.setProperty('--y0', `${y0}px`);
+      ol.style.setProperty('--span', `${span}px`);
+      ol.style.setProperty('--dur', `${Math.max(4, span / 45).toFixed(1)}s`);
+      ol.classList.add('has-train');
+    });
+  }
+
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(host);
   let lastW = 0;
   new ResizeObserver(() => {
     const w = host.clientWidth;
     if ((w >= MIN_WIDTH) !== (lastW >= MIN_WIDTH) || lastW === 0) draw();
+    else if (w < MIN_WIDTH) measureStrips();
     lastW = w;
   }).observe(host);
   reduceMotion.addEventListener('change', draw);

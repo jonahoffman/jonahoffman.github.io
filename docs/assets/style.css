@@ -131,17 +131,31 @@ body { overflow-x: clip; }
 
 /* Without the drawn map (phones, no JS): strip maps like the ones above train doors. */
 .transit.has-map .strips { display: none; }
-.strips h2.strip-name { border: 0; margin: 1.75rem 0 .5rem; padding: 0; display: flex; align-items: center; gap: .5rem; font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; }
-.strip-trunk ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-.strip-trunk a { display: inline-block; padding: .2rem .75rem; border: 2.5px solid var(--fg); border-radius: 999px; text-decoration: none; color: var(--fg); font-weight: 650; }
-.bullet { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: .9rem; letter-spacing: 0; }
-.strip ol { list-style: none; margin: 0; padding: 0 0 0 30px; position: relative; }
-.strip ol::before { content: ""; position: absolute; left: 9px; top: .9rem; bottom: .9rem; width: 6px; border-radius: 3px; background: var(--c); }
-.strip[data-status="planned"] ol::before { background: repeating-linear-gradient(var(--c) 0 4px, transparent 4px 10px); }
-.strip li { position: relative; padding: .35rem 0; line-height: 1.35; }
-.strip li::before { content: ""; position: absolute; left: -27px; top: .62rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 3.5px solid var(--c); }
-.strip li a { font-weight: 600; }
+/* The shared stations (Now, Resume, Contact) stay in the HTML for the drawn
+   map and for AI readers, but the header nav already covers them on phones. */
+.strip-trunk { display: none; }
+.strips h2.strip-name { border: 0; margin: 2rem 0 .55rem; padding: 0; display: flex; align-items: center; gap: .6rem; font-size: 1.02rem; text-transform: uppercase; letter-spacing: .08em; }
+.strips .strip:first-of-type h2.strip-name { margin-top: .5rem; }
+.bullet { position: relative; z-index: 1; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: .9rem; letter-spacing: 0; box-shadow: 0 0 0 3px var(--bg); }
+.strip ol { list-style: none; margin: 0; padding: 0 0 0 34px; position: relative; }
+/* The line, drawn one segment per station: from this stop's dot to the next. */
+.strip li { position: relative; padding: .4rem 0; line-height: 1.35; }
+.strip li::after { content: ""; position: absolute; left: -24px; top: calc(.68rem + 9px); height: 100%; width: 6px; background: var(--c); }
+.strip li:first-child::after { top: -1rem; height: calc(100% + 1rem + .68rem + 9px); }
+.strip li:last-child::after { display: none; }
+.strip li:only-child::after { display: block; height: calc(1rem + .68rem + 9px); }
+.strip[data-status="planned"] li::after { background: repeating-linear-gradient(var(--c) 0 4px, transparent 4px 10px); }
+.strip li::before { content: ""; position: absolute; z-index: 1; left: -30px; top: .68rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 3.5px solid var(--c); }
+/* The end of the line: a filled terminus. */
+.strip li:last-child::before { background: var(--c); }
+.strip li a { color: var(--fg); text-decoration: none; font-weight: 650; font-size: 1.05rem; }
+.strip li a:hover, .strip li a:active { text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.strip li a[target="_blank"]::after { content: " ↗"; color: var(--muted); font-weight: 400; }
 .strip li .sub { display: block; color: var(--muted); font-size: .85rem; }
+/* A train running up and down each line, like the drawn map's. */
+.strip ol.has-train::after { content: ""; position: absolute; z-index: 2; left: 7px; top: var(--y0); width: 13px; height: 26px; box-sizing: border-box; border-radius: 4px; background: var(--fg); border: 3px solid var(--c); animation: strip-train var(--dur) ease-in-out infinite alternate; }
+@keyframes strip-train { from { transform: translateY(-50%); } to { transform: translateY(calc(var(--span) - 50%)); } }
+@media (prefers-reduced-motion: reduce) { .strip ol.has-train::after { animation: none; transform: translateY(-50%); } }
 
 /* ---------- Home: about + contact ---------- */
 .bio { display: flex; gap: 1.1rem; align-items: center; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
