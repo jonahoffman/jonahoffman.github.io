@@ -3,8 +3,16 @@ layout: default
 ---
 {%- comment -%}
   Design for the home page. The words come from index.md (the intro is its
-  body). The map comes from _data/lines.yml.
+  body; `sign` in its front matter is the dot-matrix sign's messages). The map comes from _data/lines.yml.
 {%- endcomment -%}
+{%- if page.sign %}
+<h1 class="sign" data-messages='{{ page.sign | jsonify | escape }}'>
+  <span class="visually-hidden">{{ page.sign | join: ". " }}</span>
+  <canvas aria-hidden="true"></canvas>
+</h1>
+<script src="{{ '/assets/sign.js' | relative_url }}" defer></script>
+{%- endif %}
+
 {% include transit-map.html %}
 
 <section class="bio" id="about">
