@@ -2,7 +2,7 @@
 layout: home
 title: Jonah Offman
 sign:
-  - Jonah Offman
+  - Welcome to my website!
   - Fare required
 tagline: Founding engineer at [Hero](https://gethero.com). San Francisco.
 ---
