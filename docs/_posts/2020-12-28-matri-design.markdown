@@ -3,6 +3,7 @@ layout: post
 title: Data Science - 3D Visualization in ANTz 
 date: 2020-12-28 11:53:32 -0500
 summary: "Internship building 3D hierarchical-glyph data visualizations in ANTz with Python."
+image: /assets/img/blog/matri-design-glyphs.png
 --- 
 
 This internship was an awesome experience and helped me to develop my data cleaning and analysis skills in Python by creating advanced 3D data visualizations in the form of hierarchal glyphs using ANTz. 

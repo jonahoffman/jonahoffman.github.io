@@ -34,6 +34,10 @@ Honors: {{ site.data.profile.honors }}
 {% for s in site.data.profile.skills %}
 - {{ s.area }}: {{ s.items }}{% endfor %}
 
+## Projects
+{% assign projects = site.data.lines.lines | where: "id", "projects" | first %}{% for p in projects.stops %}
+- [{{ p.name }}]({{ p.url | absolute_url }}): {{ p.desc }}{% endfor %}
+
 ## Projects (Johns Hopkins, 2017–2021)
-{% for post in site.posts %}
+{% for post in site.posts %}{% if post.unlisted %}{% continue %}{% endif %}
 - [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.summary }}{% endfor %}

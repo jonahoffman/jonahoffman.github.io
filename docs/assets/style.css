@@ -70,6 +70,17 @@ pre code { padding: 0; background: none; }
 .job li { margin: .2rem 0; }
 .button { display: inline-block; padding: .35rem .8rem; border: 1px solid var(--rule); border-radius: 6px; text-decoration: none; font-size: .9rem; }
 
+/* Project cards (/mechanical-engineering/) */
+.cards { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 2rem 1.5rem; }
+.cards a { display: block; color: var(--fg); text-decoration: none; line-height: 1.4; }
+.cards img, .card-blank { display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: .6rem; border-radius: 6px; }
+.cards img { background: #fff; }
+.card-blank { background: #2563c9; color: #fff; font-weight: 700; padding: 1rem; text-align: center; }
+.cards strong, .cards .small, .card-text { display: block; }
+.card-text { margin-top: .25rem; font-size: .95rem; }
+.cards a:hover strong, .cards a:focus-visible strong { text-decoration: underline; text-decoration-color: #2563c9; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.portfolio h1 { margin-top: .5rem; }
+
 .post h1 { margin-top: .5rem; }
 .post .lede { margin-bottom: 1.5rem; }
 
@@ -98,7 +109,7 @@ body { overflow-x: clip; }
 .tm-xfer-outer { stroke: var(--fg); stroke-width: 17; stroke-linecap: round; }
 .tm-xfer-inner { stroke: var(--bg); stroke-width: 10.5; stroke-linecap: round; fill: none; }
 .tm-label { fill: var(--fg); font-size: 13.5px; font-weight: 560; letter-spacing: .005em; }
-.tm-label-trunk { font-size: 17px; font-weight: 700; }
+.tm-label-page { font-size: 16px; font-weight: 700; }
 .tm-stop { cursor: pointer; outline: none; }
 .tm-stop:hover .tm-label, .tm-stop:focus-visible .tm-label { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .tm-stop:hover .tm-dot, .tm-stop:focus-visible .tm-dot { stroke-width: 5; }
@@ -107,6 +118,10 @@ body { overflow-x: clip; }
 .tm-bullet text { fill: #fff; font-weight: 800; font-size: 15px; }
 .tm-bullet .tm-bullet-name { fill: var(--fg); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .tm-train { fill: var(--fg); stroke-width: 3; }
+.tm-bike-badge { fill: none; stroke: #fff; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.tm-bike-halo, .tm-bike-frame { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tm-bike-halo { stroke: var(--bg); stroke-width: 6; }
+.tm-bike-frame { stroke: var(--fg); stroke-width: 1.8; }
 
 .transit-card {
   position: absolute; z-index: 5;
@@ -131,9 +146,6 @@ body { overflow-x: clip; }
 
 /* Without the drawn map (phones, no JS): strip maps like the ones above train doors. */
 .transit.has-map .strips { display: none; }
-/* The shared stations (Now, Resume, Contact) stay in the HTML for the drawn
-   map and for AI readers, but the header nav already covers them on phones. */
-.strip-trunk { display: none; }
 .strips h2.strip-name { border: 0; margin: 2rem 0 .55rem; padding: 0; display: flex; align-items: center; gap: .6rem; font-size: 1.02rem; text-transform: uppercase; letter-spacing: .08em; }
 .strips .strip:first-of-type h2.strip-name { margin-top: .5rem; }
 .bullet { position: relative; z-index: 1; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: .9rem; letter-spacing: 0; box-shadow: 0 0 0 3px var(--bg); }
@@ -155,6 +167,11 @@ body { overflow-x: clip; }
 /* A train running up and down each line, like the drawn map's. */
 .strip ol.has-train::after { content: ""; position: absolute; z-index: 2; left: 7px; top: var(--y0); width: 13px; height: 26px; box-sizing: border-box; border-radius: 4px; background: var(--fg); border: 3px solid var(--c); animation: strip-train var(--dur) ease-in-out infinite alternate; }
 @keyframes strip-train { from { transform: translateY(-50%); } to { transform: translateY(calc(var(--span) - 50%)); } }
+/* The bike line gets a bike in its circle, and one for a train. */
+.strip-pages .bullet svg { width: 1.25rem; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.strip-pages ol.has-train::after, .strip-pages .map-only { display: none; }
+.strip-bike { position: absolute; z-index: 2; left: -35.5px; top: calc(var(--y0) - 1px); width: 30px; height: 20px; overflow: visible; animation: strip-train var(--dur) ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .strip-bike { animation: none; transform: translateY(-50%); } }
 @media (prefers-reduced-motion: reduce) { .strip ol.has-train::after { animation: none; transform: translateY(-50%); } }
 
 /* ---------- Home: about + contact ---------- */
@@ -168,15 +185,11 @@ body { overflow-x: clip; }
 .contact svg { width: 22px; height: 22px; }
 @media (max-width: 520px) { .contact { margin-left: 0; } }
 
-/* Dot-matrix station sign (drawn by assets/sign.js) */
-.sign {
-  --dot-on: #ffae1a;
-  --dot-off: #2a2013;
-  margin: -1.5rem 0 2rem;
-  padding: 10px;
-  background: #0e0b07;
-  border: 3px solid #2b2a27;
-  border-radius: 8px;
-  box-shadow: inset 0 0 0 1px #000, 0 1px 0 rgba(255,255,255,.05);
-}
-.sign canvas { display: block; width: 100%; height: auto; border-radius: 0; }
+/* ---------- Home: opening greeting ---------- */
+.greeting polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.greeting-overlay { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* The map waits behind the greeting, then its stations fade in around the lines. */
+.tm > g:not(.greeting):not(.tm-lines), .strips { transition: opacity .6s; }
+.greeting-on .tm > g:not(.greeting), .greeting-on .strips { opacity: 0; animation: greeting-over 0s 8s forwards; }
+/* If the script never runs, show everything anyway. */
+@keyframes greeting-over { to { opacity: 1; } }

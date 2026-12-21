@@ -2,6 +2,7 @@
 layout: post
 title:  Personal Website on Github Pages
 date:   2020-12-28 11:53:32 -0500
+unlisted: true  # replaced on the home page by "Personal Website" in _data/lines.yml
 summary: "The first version of this site, built on Jekyll and GitHub Pages in 2020."
 ---
 

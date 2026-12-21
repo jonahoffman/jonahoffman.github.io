@@ -1,6 +1,11 @@
 # The home page is drawn as a transit map from this file.
 #
-# trunk: stations every line passes through, top to bottom.
+# pages: the site's main pages, as stops on the green bike line, left to right.
+#   (pages_title is the line's title on phones; the drawn map leaves it unnamed.)
+#   desc: text           -> shown when you hover over the stop
+#   phone_name: text     -> a different name for the stop on phones
+#   hide_on_phones: true -> leave the stop off the phone version (the header links there already)
+#   desc_on_phones: true -> also show it under the stop on phones, which can't hover
 #   new_tab: true        -> the link opens in a new tab
 #   contact_icons: true  -> hovering shows your email, LinkedIn and GitHub icons
 # lines: one row each, top to bottom. Stops run left to right, away from the trunk.
@@ -14,11 +19,20 @@
 #          Use each route once.
 #   status: planned     -> drawn dashed, for a line that isn't open yet.
 
-trunk:
-  - name: Now
+pages_title: Welcome!
+pages:
+  - name: Welcome!
+    phone_name: Introduction
+    url: /#about
+    desc: Hi, I'm Jonah! Welcome to my personal website and portfolio, inspired by MUNI Metro!
+    desc_on_phones: true
+  - name: Now Page
     url: /now/
+    desc: What I'm currently up to.
   - name: Resume
     url: /resume/
+    desc: Opens resume page.
+    hide_on_phones: true
   - name: Contact
     url: /#contact
     contact_icons: true
@@ -29,6 +43,35 @@ lines:
     color: "#d9462c"
     source: experience
     route: west
+
+  - id: projects
+    name: Projects
+    color: "#2563c9"
+    route: southwest
+    stops:
+      - name: frequency.md
+        url: https://frequency.jonahoffman.com
+        sub: Public radio listening dashboard
+        desc: Public, college and community radio stations, and what's on them right now.
+        new_tab: true
+      - name: I Hate Crossing the GGB
+        url: https://ihatetheggb.jonahoffman.com
+        sub: Bridge crossing conditions for cyclists
+        desc: Wind, fog and weather for riding across the Golden Gate Bridge, on a live map you scroll to cross.
+        new_tab: true
+      - name: Personal Website
+        url: https://github.com/jonahoffman/jonahoffman.github.io
+        sub: This website!
+        desc: A hand-built Jekyll site with a transit map for a home page. Opens the source on GitHub.
+        new_tab: true
+      - name: Hopkins Extreme Materials Institute
+        url: /2020/12/28/hemi.html
+        sub: Research project
+        desc: Research on granular boron carbide under high-speed shear (pressure-shear plate impact).
+      - name: Mechanical Engineering
+        url: /mechanical-engineering/
+        sub: Assorted engineering projects from JHU
+        desc: Design, manufacturing, thermofluids, electronics and data.
 
   - id: photography
     name: Photography
@@ -42,12 +85,6 @@ lines:
         url: https://www.instagram.com/jobrosfan4/
         sub: "@jobrosfan4"
         new_tab: true
-
-  - id: projects
-    name: Projects
-    color: "#2563c9"
-    source: posts
-    route: southwest
 
   # - id: writing
   #   name: Writing

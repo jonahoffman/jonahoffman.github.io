@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- comment -%}
+  A page of project cards. The page's `projects` list picks the posts and
+  their order; each card uses the post's title and summary, and a 720px copy of its `image`
+  from assets/img/blog/thumbs.
+{%- endcomment -%}
+<section class="portfolio">
+  <p class="muted small"><a href="{{ '/' | relative_url }}">← Map</a></p>
+  <h1>{{ page.title }}</h1>
+  {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+  {{ content }}
+  <ul class="cards">
+  {%- for slug in page.projects %}
+    {%- assign post = site.posts | where: "slug", slug | first %}
+    {%- assign kind = post.title | split: " - " | first | strip %}
+    <li><a href="{{ post.url | relative_url }}">
+      {%- if post.image %}{% assign thumb = post.image | split: "/" | last | split: "." | first %}<img src="{{ '/assets/img/blog/thumbs/' | append: thumb | append: '.jpg' | relative_url }}" alt="" loading="lazy">{% else %}<span class="card-blank" aria-hidden="true">{{ kind }}</span>{% endif %}
+      <strong>{{ post.title | split: " - " | last | strip }}</strong>
+      <span class="muted small">{{ kind }}</span>
+      <span class="card-text">{{ post.summary }}</span>
+    </a></li>
+  {%- endfor %}
+  </ul>
+</section>

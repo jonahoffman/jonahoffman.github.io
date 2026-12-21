@@ -4,19 +4,31 @@
   assets/transit.js draws them as a transit map.
 {%- endcomment -%}
 {%- assign map = site.data.lines -%}
+{%- comment -%}
+  Opens with a greeting (assets/greeting.js) when someone arrives or reloads,
+  but not when they come back from another page here, or prefer less motion.
+{%- endcomment -%}
+<script>
+(function () {
+  var nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+  var inside = document.referrer.indexOf(location.origin + '/') === 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && (nav === 'reload' || (nav !== 'back_forward' && !inside)))
+    document.documentElement.classList.add('greeting-on');
+})();
+</script>
 <nav class="transit" aria-label="Site map">
   <div class="transit-map"></div>
 
   <div class="strips">
-    <section class="strip-trunk" data-trunk>
-      <h2 class="strip-name">All lines stop at</h2>
-      <ul>
-      {%- for st in map.trunk %}
-        <li><a href="{{ st.url | relative_url }}" data-sub="{{ st.sub | escape }}"{% if st.new_tab %} target="_blank" rel="noopener"{% endif %}{% if st.contact_icons %} data-contact{% endif %}>{{ st.name }}</a></li>
+    {%- comment %} The bike line: the site's main pages. {% endcomment %}
+    <section class="strip strip-pages" data-pages style="--c: #3fa35c">
+      <h2 class="strip-name"><span class="bullet"><svg viewBox="-15 -17.5 30 20" aria-hidden="true"><path d="M-12.5,-5a5,5 0 1 0 10,0a5,5 0 1 0 -10,0 M2.5,-5a5,5 0 1 0 10,0a5,5 0 1 0 -10,0 M-7.5,-5L-4,-12H4L-0.5,-5H-7.5 M-4.8,-14.5L-0.5,-5 M-7,-14.5H-3 M7.5,-5L3.5,-15H7"/></svg></span>{{ map.pages_title }}</h2>
+      <ol>
+      {%- for st in map.pages %}
+        <li{% if st.hide_on_phones %} class="map-only"{% endif %}><a href="{{ st.url | relative_url }}" data-sub="{{ st.sub | escape }}" data-desc="{{ st.desc | escape }}"{% if st.new_tab %} target="_blank" rel="noopener"{% endif %}{% if st.contact_icons %} data-contact{% endif %}{% if st.phone_name %} data-name="{{ st.name | escape }}"{% endif %}>{{ st.phone_name | default: st.name }}</a>{% if st.desc and st.desc_on_phones %}<span class="sub">{{ st.desc }}</span>{% endif %}</li>
       {%- endfor %}
-      </ul>
+      </ol>
     </section>
-
     {%- for line in map.lines %}
     <section class="strip" id="line-{{ line.id }}" data-line="{{ line.id }}" data-name="{{ line.name | escape }}" data-color="{{ line.color }}" data-route="{{ line.route | default: 'west' }}"{% if line.status %} data-status="{{ line.status }}"{% endif %} style="--c: {{ line.color }}">
       <h2 class="strip-name"><span class="bullet">{{ line.name | slice: 0 }}</span>{{ line.name }}{% if line.status == "planned" %} <span class="muted small">(planned)</span>{% endif %}</h2>
@@ -46,4 +58,5 @@
   <template class="contact-template">
 {% include contact-icons.html %}  </template>
 </nav>
+<script src="{{ '/assets/greeting.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/transit.js' | relative_url }}" defer></script>

@@ -3,6 +3,7 @@ layout: post
 title: Python and MATLAB - Heat Transfer
 date: 2020-12-28 11:53:32 -0500
 summary: "Python and MATLAB solvers for 1D/2D conduction and heat exchangers."
+image: /assets/img/blog/heattransferpcb.jpg
 ---
 
 This class required me to use my Python and MATLAB to find solutions to real world heat transfer scenarios, including 1D and 2D conduction and heat exchangers, using analytical methods. 
